@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Social Media Addiction Predictor</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #ec407a;
+            --primary-hover: #d81b60;
+            --text-color: #333333;
+            --border-color: #dddddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 500px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            grid-column: span 2;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 500px) {
+            button {
+                grid-column: span 1;
+            }
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            background-color: #fce4ec;
+            color: #880e4f;
+            border: 1px solid #f8bbd0;
+        }
+
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Social Media Addiction Assessment</h2>
+    
+    <form id="predictionForm" class="form-grid">
+        <div class="form-group">
+            <label for="Age">Age</label>
+            <input type="number" id="Age" name="Age" min="10" max="100" value="20" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Gender">Gender</label>
+            <select id="Gender" name="Gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Academic_Level">Academic Level</label>
+            <select id="Academic_Level" name="Academic_Level" required>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Country">Country</label>
+            <input type="text" id="Country" name="Country" value="India" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Avg_Daily_Usage_Hours">Daily Usage (Hours)</label>
+            <input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" step="0.1" min="0" max="24" value="5.5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Most_Used_Platform">Most Used Platform</label>
+            <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Twitter">Twitter/X</option>
+                <option value="Snapchat">Snapchat</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Affects_Academic_Performance">Affects Studies?</label>
+            <select id="Affects_Academic_Performance" name="Affects_Academic_Performance" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Sleep_Hours_Per_Night">Sleep Hours / Night</label>
+            <input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" step="0.1" min="0" max="24" value="6.5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Mental_Health_Score">Mental Health Score (1-10)</label>
+            <input type="number" id="Mental_Health_Score" name="Mental_Health_Score" min="1" max="10" value="5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Relationship_Status">Relationship Status</label>
+            <select id="Relationship_Status" name="Relationship_Status" required>
+                <option value="Single">Single</option>
+                <option value="In Relationship">In Relationship</option>
+                <option value="Complicated">Complicated</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="Conflicts_Over_Social_Media">Social Media Conflicts Frequency (1-5)</label>
+            <input type="number" id="Conflicts_Over_Social_Media" name="Conflicts_Over_Social_Media" min="1" max="5" value="3" required>
+        </div>
+
+        <button type="submit" id="submitBtn">Predict Addiction Score & Get Plan</button>
+    </form>
+
+    <div id="result" class="result-box"></div>
+</div>
+
+<script>
+    document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const resultDiv = document.getElementById('result');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        submitBtn.textContent = 'Analyzing with AI Model...';
+        submitBtn.disabled = true;
+        resultDiv.style.display = 'none';
+
+        const formData = new FormData(e.target);
+        const payload = {};
+        
+        formData.forEach((value, key) => {
+            if (!isNaN(value) && value.trim() !== '') {
+                payload[key] = Number(value);
+            } else {
+                payload[key] = value;
+            }
+        });
+
+        try {
+            const response = await fetch('http://127.0.0.1:5000/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.status === 'success') {
+                resultDiv.className = 'result-box success';
+                
+                // Formats line breaks and asterisks from Gemini markdown output cleanly into HTML tags
+                let formattedRecommendation = result.recommendation
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>');
+                
+                resultDiv.innerHTML = `
+                    <div style="font-size: 22px; text-align: center; margin-bottom: 5px;">
+                        Predicted Addiction Score: <strong>${result.predicted_addiction_score} / 10</strong>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid #f8bbd0; margin: 15px 0;">
+                    <div style="text-align: left; font-size: 15px; font-weight: normal; line-height: 1.6;">
+                        <strong>Counseling & Guidance Plan:</strong><br><br>${formattedRecommendation}
+                    </div>
+                `;
+            } else {
+                resultDiv.className = 'result-box error';
+                resultDiv.innerHTML = `<strong>Error:</strong> ${result.message || 'Unable to compute prediction.'}`;
+            }
+        } catch (error) {
+            resultDiv.className = 'result-box error';
+            resultDiv.innerHTML = '<strong>Connection Failed:</strong> Could not reach the backend server. Make sure your Flask app.py is running!';
+            console.error('Fetch Error:', error);
+        } finally {
+            submitBtn.textContent = 'Predict Addiction Score & Get Plan';
+            submitBtn.disabled = false;
+            resultDiv.style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>
